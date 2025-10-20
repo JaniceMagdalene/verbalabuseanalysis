@@ -1,0 +1,171 @@
+<nav>
+    <div class="logo"><span>Safe</span><span>Speak</span></div>
+    
+    <!-- Hamburger Menu Toggle -->
+    <div class="mobile-menu-toggle" id="menu-toggle">
+      <i class="fa fa-bars"></i>
+    </div>
+    
+    <!-- Desktop Menu -->
+    <div class="menu">
+      <ul>
+        <li><a href="{{ url_for('home') }}"><i class="fa fa-home"></i> Home</a></li>
+        {% if user %}
+          <li><a href="{{ url_for('index') }}"><i class="fa fa-robot"></i> Model</a></li>
+          <li><a href="{{ url_for('dashboard') }}"><i class="fa fa-chart-line"></i> Dashboard</a></li>
+          <li><a href="{{ url_for('contact') }}"><i class="fa fa-envelope"></i> Contact</a></li>
+        {% else %}
+          <li><a href="#" class="requires-auth"><i class="fa fa-robot"></i> Model</a></li>
+          <li><a href="#" class="requires-auth"><i class="fa fa-chart-line"></i> Dashboard</a></li>
+          <li><a href="#" class="requires-auth"><i class="fa fa-envelope"></i> Contact</a></li>
+        {% endif %}
+      </ul>
+    </div>
+    
+    <!-- Desktop Nav Right -->
+    <div class="nav-right">
+      {% if user %}
+        <div class="dropdown">
+          <button class="dropbtn">
+            <i class="fa fa-user-circle"></i>
+          </button>
+          <div class="dropdown-content">
+            <p><i class="fa fa-user"></i> {{ user.name }}</p>
+            <a href="{{ url_for('logout') }}"><i class="fa fa-sign-out-alt"></i> Logout</a>
+          </div>
+        </div>
+      {% else %}
+        <a href="{{ url_for('google_login') }}" class="login-btn">
+          <i class="fa fa-sign-in-alt"></i> Login
+        </a>
+      {% endif %}
+      <div class="theme-toggle">
+        <i class="fa fa-moon" id="theme-icon"></i>
+      </div>
+    </div>
+    
+    <!-- Mobile Menu Container (Hidden by default, shows on mobile) -->
+    <div class="mobile-menu-container" id="mobile-menu">
+      <!-- Menu Items -->
+      <div class="menu">
+        <ul>
+          <li><a href="{{ url_for('home') }}"><i class="fa fa-home"></i> Home</a></li>
+          {% if user %}
+            <li><a href="{{ url_for('index') }}"><i class="fa fa-robot"></i> Model</a></li>
+            <li><a href="{{ url_for('dashboard') }}"><i class="fa fa-chart-line"></i> Dashboard</a></li>
+            <li><a href="{{ url_for('contact') }}"><i class="fa fa-envelope"></i> Contact</a></li>
+          {% else %}
+            <li><a href="#" class="requires-auth"><i class="fa fa-robot"></i> Model</a></li>
+            <li><a href="#" class="requires-auth"><i class="fa fa-chart-line"></i> Dashboard</a></li>
+            <li><a href="#" class="requires-auth"><i class="fa fa-envelope"></i> Contact</a></li>
+          {% endif %}
+        </ul>
+      </div>
+      
+      <!-- Theme Toggle Section -->
+      <div class="mobile-theme-section">
+        <span class="theme-label">Dark Mode</span>
+        <div class="theme-toggle mobile-theme-toggle">
+          <i class="fa fa-moon" id="mobile-theme-icon"></i>
+        </div>
+        <span class="theme-label">Light Mode</span>
+      </div>
+      
+      <!-- Auth Section -->
+      <div class="mobile-auth-section">
+        {% if user %}
+          <div class="dropdown">
+            <button class="dropbtn">
+              <i class="fa fa-user-circle"></i> {{ user.name }}
+            </button>
+            <div class="dropdown-content">
+              <a href="{{ url_for('logout') }}"><i class="fa fa-sign-out-alt"></i> Logout</a>
+            </div>
+          </div>
+        {% else %}
+          <a href="{{ url_for('google_login') }}" class="login-btn">
+            <i class="fa fa-sign-in-alt"></i> Login
+          </a>
+        {% endif %}
+      </div>
+    </div>
+  </nav>
+
+  <style>
+    .requires-auth {
+      opacity: 0.5;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+  </style>
+  
+  <script>
+    // ===== THEME INITIALIZATION (RUNS FIRST) =====
+    // Check localStorage and apply theme BEFORE page renders
+    if (localStorage.getItem('theme') === 'dark') {
+      document.body.classList.add('dark-mode');
+    }
+    
+    // ===== DOM READY =====
+    document.addEventListener('DOMContentLoaded', () => {
+      const themeIcon = document.getElementById('theme-icon');
+      const mobileThemeIcon = document.getElementById('mobile-theme-icon');
+      
+      // Update icons based on current theme
+      if (document.body.classList.contains('dark-mode')) {
+        if (themeIcon) themeIcon.classList.replace('fa-moon', 'fa-sun');
+        if (mobileThemeIcon) mobileThemeIcon.classList.replace('fa-moon', 'fa-sun');
+      }
+      
+      // ===== HAMBURGER MENU TOGGLE =====
+      const menuToggle = document.getElementById('menu-toggle');
+      const mobileMenu = document.getElementById('mobile-menu');
+      
+      if (menuToggle && mobileMenu) {
+        menuToggle.addEventListener('click', () => {
+          mobileMenu.classList.toggle('active');
+          const icon = menuToggle.querySelector('i');
+          icon.classList.toggle('fa-bars');
+          icon.classList.toggle('fa-times');
+        });
+      }
+      
+      // ===== THEME TOGGLE FUNCTION =====
+      function toggleTheme() {
+        document.body.classList.toggle('dark-mode');
+        
+        if (document.body.classList.contains('dark-mode')) {
+          // Switch to dark mode
+          if (themeIcon) themeIcon.classList.replace('fa-moon', 'fa-sun');
+          if (mobileThemeIcon) mobileThemeIcon.classList.replace('fa-moon', 'fa-sun');
+          localStorage.setItem('theme', 'dark');
+        } else {
+          // Switch to light mode
+          if (themeIcon) themeIcon.classList.replace('fa-sun', 'fa-moon');
+          if (mobileThemeIcon) mobileThemeIcon.classList.replace('fa-sun', 'fa-moon');
+          localStorage.setItem('theme', 'light');
+        }
+      }
+      
+      // ===== DESKTOP THEME TOGGLE =====
+      const desktopThemeToggle = document.querySelector('.nav-right .theme-toggle');
+      if (desktopThemeToggle) {
+        desktopThemeToggle.addEventListener('click', toggleTheme);
+      }
+      
+      // ===== MOBILE THEME TOGGLE =====
+      const mobileThemeToggle = document.querySelector('.mobile-theme-section .theme-toggle');
+      if (mobileThemeToggle) {
+        mobileThemeToggle.addEventListener('click', toggleTheme);
+      }
+      
+      // ===== AUTH LINK HANDLING =====
+      const authLinks = document.querySelectorAll('.requires-auth');
+      authLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          alert('Please login to access this feature');
+        });
+      });
+    });
+  </script>

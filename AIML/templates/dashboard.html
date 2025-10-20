@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+.profanity-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    margin-left: 8px;
+}
+.profanity-yes {
+    background-color: #ff4757;
+    color: white;
+}
+.profanity-no {
+    background-color: #2ed573;
+    color: white;
+}
+.stat-card.profanity-card {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+.profanity-words {
+    font-size: 0.8rem;
+    color: #ff6b6b;
+    font-style: italic;
+    margin-top: 4px;
+    padding: 4px 8px;
+    background-color: #fff5f5;
+    border-left: 3px solid #ff6b6b;
+    border-radius: 4px;
+    display: inline-block;
+}
+</style>
+{% endblock %}
+{% block content %}
+<div class="dashboard-container">
+    <div class="stats-container">
+        <div class="stat-card">
+            <h3>Total Predictions</h3>
+            <p class="stat-number" id="totalPredictions">0</p>
+        </div>
+        <div class="stat-card hate-card">
+            <h3>Hate Speech</h3>
+            <p class="stat-number" id="hateSpeech">0</p>
+            <p class="stat-percentage" id="hatePercentage">0%</p>
+        </div>
+        <div class="stat-card safe-card">
+            <h3>Not Hate Speech</h3>
+            <p class="stat-number" id="notHateSpeech">0</p>
+            <p class="stat-percentage" id="notHatePercentage">0%</p>
+        </div>
+        <div class="stat-card profanity-card">
+            <h3>Contains Profanity</h3>
+            <p class="stat-number" id="profanityCount">0</p>
+            <p class="stat-percentage" id="profanityPercentage">0%</p>
+        </div>
+    </div>
+    <div class="charts-container">
+        <div class="chart-card">
+            <h3>Prediction Distribution</h3>
+            <canvas id="pieChart"></canvas>
+        </div>
+        <div class="chart-card">
+            <h3>Recent Predictions Timeline</h3>
+            <canvas id="barChart"></canvas>
+        </div>
+    </div>
+    <div class="history-container">
+        <h2>Last 10 Predictions</h2>
+        <div class="table-wrapper">
+            <table id="historyTable">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Text</th>
+                        <th>Result</th>
+                        <th>Profanity</th>
+                        <th>Type</th>
+                        <th>Timestamp</th>
+                    </tr>
+                </thead>
+                <tbody id="historyBody">
+                    <tr>
+                        <td colspan="6" class="no-data">No predictions yet</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,568 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-y: scroll;
+    position: relative;
+}
+
+/* Animated Background Bubbles */
+body::before,
+body::after {
+    content: '';
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.3;
+    animation: float 8s infinite ease-in-out;
+    z-index: 0;
+}
+
+body::before {
+    width: 300px;
+    height: 300px;
+    background: #ff6b9d;
+    top: 10%;
+    left: 10%;
+    animation-delay: 0s;
+}
+
+body::after {
+    width: 400px;
+    height: 400px;
+    background: #4facfe;
+    bottom: 10%;
+    right: 10%;
+    animation-delay: 2s;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px) translateX(0px); }
+    50% { transform: translateY(-30px) translateX(30px); }
+}
+
+
+/* Input Section Blue Border Animation */
+.input-section {
+    width: 50%;
+    margin: 10px 30px 30px 10px;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 60px;
+    padding: 2.5rem;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    border: 2px solid rgba(102, 126, 234, 0.2);
+    animation: borderGlow 2s linear infinite;
+}
+
+@keyframes borderGlow {
+    0% {
+        border-color: rgba(102, 126, 234, 0.2);
+        box-shadow: 0 0 10px rgba(102, 126, 234, 0.2);
+    }
+    50% {
+        border-color: rgba(102, 126, 234, 1);
+        box-shadow: 0 0 20px rgba(102, 126, 234, 0.7);
+    }
+    100% {
+        border-color: rgba(102, 126, 234, 0.2);
+        box-shadow: 0 0 10px rgba(102, 126, 234, 0.2);
+    }
+}
+
+.modelh2, .modelvoice, .modelprediction {
+    background: linear-gradient(135deg, #02125a 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-shadow: 0 2px 10px rgba(102, 126, 234, 0.3);
+}
+
+/* Text Input with Cool Colors */
+#textInput {
+    width: 100%;
+    padding: 0.5rem;
+    border-radius: 16px;
+    border: 2px solid transparent;
+    background: rgba(255, 255, 255, 0.9);
+    margin-bottom: 1.5rem;
+    font-size: 1rem;
+    font-family: 'Poppins', sans-serif;
+    transition: all 0.3s ease;
+    color: #01125c;
+    font-weight: 500;
+}
+
+#textInput::placeholder {
+    color: rgba(1, 15, 78, 0.5);
+}
+
+#textInput:focus {
+    outline: none;
+    border: 2px solid #667eea;
+    box-shadow: 0 0 20px rgba(102, 126, 234, 0.6),
+                0 0 40px rgba(102, 126, 234, 0.3);
+    background: rgba(255, 255, 255, 1);
+    transform: translateY(-2px);
+}
+
+/* Glowing Submit Button */
+#submitText {
+    width: 35%;
+    padding: 0.7rem;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #fff;
+    cursor: pointer;
+    border: none;
+    border-radius: 16px;
+    font-weight: 600;
+    font-size: 1.1rem;
+    font-family: 'Poppins', sans-serif;
+    margin-bottom: 2rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+    position: relative;
+    overflow: hidden;
+}
+
+#submitText::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+#submitText:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+#submitText:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 25px rgba(102, 126, 234, 0.6),
+                0 0 30px rgba(102, 126, 234, 0.4);
+}
+
+#submitText:active {
+    transform: translateY(-1px);
+}
+
+/* Glowing Voice Button with Animation */
+#micButton {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, #ef0b6a 0%, #f8f3f4 100%);
+    color: #fff;
+    font-size: 2rem;
+    cursor: pointer;
+    border: none;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(245, 87, 108, 0.4);
+    position: relative;
+}
+
+/* Single recording animation - only when recording class is active */
+#micButton.recording::before {
+    content: '';
+    position: absolute;
+    top: -5px;
+    left: -5px;
+    right: -5px;
+    bottom: -5px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #d9afd1 0%, #dd3a84 100%);
+    opacity: 0;
+    animation: micPulse 1.5s ease-out infinite;
+    z-index: -1;
+}
+
+@keyframes micPulse {
+    0% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(1.4);
+    }
+}
+
+#micButton:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 25px rgba(245, 87, 108, 0.6),
+                0 0 30px rgba(245, 87, 108, 0.4);
+}
+
+#micButton:active {
+    transform: scale(0.95);
+}
+
+/* Prediction Result with Cool Colors */
+#result {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 1.5rem;
+    border-radius: 16px;
+    min-height: 100px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    color: #667eea;
+    font-size: 1.05rem;
+    line-height: 1.6;
+    font-weight: 500;
+    border: 2px solid rgba(102, 126, 234, 0.2);
+    transition: all 0.3s ease;
+}
+
+#result:not(:empty) {
+    animation: resultAppear 0.5s ease;
+}
+
+@keyframes resultAppear {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Floating Particles */
+.input-section::before,
+.input-section::after {
+    content: '';
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.2) 0%, transparent 70%);
+    pointer-events: none;
+    animation: particleFloat 6s infinite ease-in-out;
+}
+
+.input-section::before {
+    top: 20px;
+    right: 30px;
+}
+
+.input-section::after {
+    bottom: 30px;
+    left: 40px;
+    animation-delay: 3s;
+}
+
+@keyframes particleFloat {
+    0%, 100% { transform: translateY(0px) translateX(0px); }
+    50% { transform: translateY(-20px) translateX(20px); }
+}
+
+/* ----------------- Dark Mode Styles ----------------- */
+body.dark-mode {
+    background: #0a0a23;
+    color: #f5f5f5;
+}
+
+body.dark-mode::before {
+    background: #1e90ff;
+}
+
+body.dark-mode::after {
+    background: #9b59b6;
+}
+
+body.dark-mode .input-section {
+    background: rgba(28, 35, 64, 0.904);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border-radius: 30px;
+    border: 1.5px solid rgba(0, 120, 255, 0.4);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6), 
+                inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    padding: 2.5rem;
+    width: 50%;
+    margin: 10px 30px 30px 10px;
+    animation: borderGlowDark 2s linear infinite;
+}
+
+@keyframes borderGlowDark {
+    0% {
+        border-color: rgb(241, 243, 245);
+        box-shadow: 0 0 10px rgb(119, 160, 207);
+    }
+    50% {
+        border-color: rgb(174, 209, 249);
+        box-shadow: 0 0 20px rgb(142, 183, 230);
+    }
+    100% {
+        border-color: rgba(0, 251, 255, 0.9);
+        box-shadow: 0 0 10px rgb(178, 202, 230);
+    }
+}
+
+body.dark-mode .modelh2,
+body.dark-mode .modelvoice,
+body.dark-mode .modelprediction {
+    background: linear-gradient(135deg, rgb(251, 251, 252) 0%, #93d4e5 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 2px 10px rgb(172, 204, 241);
+}
+
+body.dark-mode #textInput {
+    background: rgba(15, 15, 40, 0.8);
+    color: #fff;
+    border: 2px solid rgba(0, 120, 255, 0.5);
+}
+
+body.dark-mode #textInput::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+body.dark-mode #textInput:focus {
+    border: 2px solid rgb(255, 255, 255);
+    box-shadow: 0 0 20px rgb(137, 186, 243),
+                0 0 40px rgb(163, 205, 253);
+    background: rgba(15, 15, 40, 1);
+}
+
+body.dark-mode #submitText {
+    background: linear-gradient(135deg, #00f, #9b59b6);
+    box-shadow: 0 4px 15px rgba(0, 120, 255, 0.4);
+    color: #fff;
+}
+
+body.dark-mode #micButton {
+    background: linear-gradient(135deg, #ff0040, #ff69b4);
+    box-shadow: 0 4px 15px rgba(255, 0, 128, 0.4);
+}
+
+body.dark-mode #micButton.recording::before {
+    background: linear-gradient(135deg, #d9afd1 0%, #dd3a84 100%);
+}
+
+body.dark-mode #result {
+    background: rgba(20, 20, 40, 0.9);
+    color: rgb(247, 247, 247);
+    border: 2px solid rgba(0, 120, 255, 0.2);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5),
+                inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+body.dark-mode .input-section::before,
+body.dark-mode .input-section::after {
+    background: radial-gradient(circle, rgba(0, 120, 255, 0.2) 0%, transparent 70%);
+}
+
+/* ===================== RESPONSIVENESS ===================== */
+
+/* Large screens (Desktops > 1200px) */
+@media (min-width: 1200px) {
+    .input-section {
+        width: 50%;
+        max-width: 800px;
+        padding: 2.5rem;
+    }
+    
+    .modelh2, .modelvoice, .modelprediction {
+        font-size: 1.5rem;
+    }
+    
+    #textInput {
+        font-size: 1rem;
+        padding: 0.5rem;
+    }
+    
+    #submitText {
+        width: 35%;
+        font-size: 1.1rem;
+        padding: 0.7rem;
+    }
+    
+    #micButton {
+        width: 80px;
+        height: 80px;
+        font-size: 2rem;
+    }
+    
+    #result {
+        font-size: 1.05rem;
+        padding: 1.5rem;
+    }
+}
+
+/* Medium screens (Tablets: 768px - 1199px) */
+@media (max-width: 1199px) and (min-width: 768px) {
+    .input-section {
+        width: 70%;
+        padding: 2rem;
+        margin: 10px auto;
+        border-radius: 40px;
+    }
+    
+    .modelh2, .modelvoice, .modelprediction {
+        font-size: 1.3rem;
+        margin-bottom: 0.8rem;
+    }
+    
+    #textInput {
+        font-size: 0.95rem;
+        padding: 0.45rem;
+        margin-bottom: 1.2rem;
+    }
+    
+    #submitText {
+        width: 45%;
+        font-size: 1rem;
+        padding: 0.65rem;
+        margin-bottom: 1.5rem;
+    }
+    
+    #micButton {
+        width: 70px;
+        height: 70px;
+        font-size: 1.8rem;
+    }
+    
+    #result {
+        font-size: 1rem;
+        padding: 1.2rem;
+        min-height: 80px;
+    }
+}
+
+/* Small screens (Mobiles: up to 767px) */
+@media (max-width: 767px) {
+    body {
+        padding: 10px;
+    }
+    
+    body::before,
+    body::after {
+        width: 200px;
+        height: 200px;
+        filter: blur(40px);
+    }
+    
+    .input-section {
+        width: 95%;
+        padding: 1.5rem;
+        margin: 10px auto 40px auto;
+        border-radius: 30px;
+    }
+    
+    .modelh2, .modelvoice, .modelprediction {
+        font-size: 1.2rem;
+        margin-bottom: 0.7rem;
+    }
+    
+    #textInput {
+        font-size: 0.9rem;
+        padding: 0.4rem;
+        margin-bottom: 1rem;
+        border-radius: 12px;
+    }
+    
+    #submitText {
+        width: 60%;
+        font-size: 0.95rem;
+        padding: 0.6rem;
+        margin-bottom: 1.2rem;
+        border-radius: 12px;
+    }
+    
+    #micButton {
+        width: 65px;
+        height: 65px;
+        font-size: 1.6rem;
+        margin-bottom: 1rem;
+    }
+    
+    /* Hide audio playback on mobile */
+    #result audio {
+        display: none !important;
+    }
+    
+    #result {
+        font-size: 0.95rem;
+        padding: 1rem;
+        min-height: 70px;
+        border-radius: 12px;
+    }
+    
+    .input-section::before,
+    .input-section::after {
+        width: 60px;
+        height: 60px;
+    }
+}
+
+/* Ultra-small screens (< 400px) */
+@media (max-width: 400px) {
+    .input-section {
+        width: 100%;
+        margin-top: 20px;
+        margin-bottom: 20px;
+    }
+    
+    .modelh2, .modelvoice, .modelprediction {
+        font-size: 12px;
+        margin-bottom: 0.6rem;
+    }
+    
+    #textInput {
+        font-size: 10px;
+    }
+    
+    #submitText {
+        width: 70%;
+        font-size: 10px;
+        padding: 0.55rem;
+        margin-bottom: 1rem;
+    }
+    
+    #micButton {
+        margin-top: 10px;
+        width: 45px;
+        height: 45px;
+        font-size: 22px;
+    }
+    
+    /* Hide audio playback on ultra-small screens */
+    #result audio {
+        display: none !important;
+    }
+    
+    #result {
+        font-size: 9px;
+        padding: 0.8rem;
+        min-height: 60px;
+    }
+}

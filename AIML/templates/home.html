@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+
+{% block title %}Home{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}">
+{% endblock %}
+
+{% block content %}
+<!-- Slider Section -->
+<div id="size"></div>
+<div class="features-block">
+  <div class="features-block__inner" id="features-slider">
+    <div class="feature">
+      <div class="feature__content">
+        <p class="feature__heading">Detect Harmful Speech</p>
+        <p class="feature__description">
+          Our AI detects hate speech in real-time, filtering abusive or toxic content instantly.
+          It ensures online spaces remain safe, positive, and free from harmful expression.
+        </p>
+      </div>
+    </div>
+
+    <div class="feature">
+      <div class="feature__content">
+        <p class="feature__heading">Empower Safer Communities</p>
+        <p class="feature__description">
+          Promote respectful discussions by reducing abusive behavior and fostering inclusivity.
+          Create an environment where empathy, understanding, and kindness thrive together.
+        </p>
+      </div>
+    </div>
+
+    <div class="feature">
+      <div class="feature__content">
+        <p class="feature__heading">Real-Time Audio & Text Analysis</p>
+        <p class="feature__description">
+          Enter text or speak directly, and our system will analyze content with instant results.
+          Experience the seamless blend of speed, intelligence, and accuracy in every analysis.
+        </p>
+      </div>
+    </div>
+
+    <div class="feature">
+      <div class="feature__content">
+        <p class="feature__heading">AI That Learns & Improves</p>
+        <p class="feature__description">
+          Our models evolve continuously, adapting to new language trends and improving detection.
+          With every interaction, it becomes more human-aware and contextually intelligent.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="love-bubble-container">
+  <div class="love-bubble">
+    <h2>No Hate,<br>Only Love</h2>
+  </div>
+</div>
+
+<!-- AI-powered Section -->
+<section class="ai-powered">
+  <h2 class="aih2">AI-Powered Hate Speech Detection</h2>
+  <p class="aipower">Experience smarter, faster, and more accurate content moderation with our AI-powered system.</p>
+</section>
+
+<!-- Cards Section -->
+<section class="cards-section">
+  <div class="card"><h3>Accuracy</h3><p class="para">88%</p></div>
+  <div class="card"><h3>Precision</h3><p class="para">97%</p></div>
+  <div class="card"><h3>F1-Score</h3><p class="para">93%</p></div>
+  <div class="card"><h3>User Trust</h3><p class="para">96%</p></div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    // ===== Slider Setup =====
+    const slider = document.querySelector('.features-block__inner');
+    const slides = document.querySelectorAll('.feature');
+
+    if (slider && slides.length) {
+      const prevBtn = document.createElement("div");
+      const nextBtn = document.createElement("div");
+      const dotsContainer = document.createElement("div");
+      let index = 0;
+
+      prevBtn.id = "prevBtn";
+      nextBtn.id = "nextBtn";
+      prevBtn.classList.add("slider-btn");
+      nextBtn.classList.add("slider-btn");
+      prevBtn.innerHTML = "&#10094;";
+      nextBtn.innerHTML = "&#10095;";
+      document.querySelector(".features-block").appendChild(prevBtn);
+      document.querySelector(".features-block").appendChild(nextBtn);
+
+      dotsContainer.classList.add("dots");
+      slides.forEach((_, i) => {
+        const dot = document.createElement("div");
+        dot.classList.add("dot");
+        if (i === 0) dot.classList.add("active");
+        dotsContainer.appendChild(dot);
+      });
+      document.querySelector(".features-block").appendChild(dotsContainer);
+      const dots = document.querySelectorAll(".dot");
+
+      function updateSlider() {
+        slider.style.transform = `translateX(${-index * 100}%)`;
+        dots.forEach(dot => dot.classList.remove("active"));
+        dots[index].classList.add("active");
+      }
+
+      nextBtn.addEventListener("click", () => {
+        index = (index + 1) % slides.length;
+        updateSlider();
+      });
+
+      prevBtn.addEventListener("click", () => {
+        index = (index - 1 + slides.length) % slides.length;
+        updateSlider();
+      });
+
+      dots.forEach((dot, i) => {
+        dot.addEventListener("click", () => {
+          index = i;
+          updateSlider();
+        });
+      });
+    }
+  });
+</script>
+{% endblock %}
